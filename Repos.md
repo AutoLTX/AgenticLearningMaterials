@@ -1,0 +1,3 @@
+- Codex: https://github.com/AutoLTX/AgenticLearningMaterials.git
+- Awesome compute use: https://github.com/ranpox/awesome-computer-use
+- <Waiting> Deepseek harness
