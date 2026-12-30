@@ -6,11 +6,8 @@ Questions interested:
 - sandbox的tool call结果是怎么拼的
 - sandbox的环境？是本地docker吗，还是别的什么东西。如果选了cloud mode的话，东西是移动到云端吗。
 
-
-
 General words:
 - Thread是整段对话，Turn是用户提交一次任务后，agent完成他的过程。一个turn可以用模型很多次。
-
 
 Per request发过来携带的东西：
 - 用户input
