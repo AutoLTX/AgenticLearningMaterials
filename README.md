@@ -5,6 +5,10 @@
 - [学习资源](coding-agents/resource.md)
 - [Codex 待研究问题](coding-agents/codex/pending-questions.md)
 
+## LLM API
+
+- [OpenAI Chat Completions API 的请求与响应结构](llm-api/openai/chat-completions.md)
+
 ## Computer Use
 
 - [Awesome Computer Use](https://github.com/ranpox/awesome-computer-use)
