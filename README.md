@@ -9,6 +9,10 @@
 
 - [OpenAI Chat Completions API 的请求与响应结构](llm-api/openai/chat-completions.md)
 
+## Software Engineering
+
+- [分发表（Dispatch Table）：根据工具名调用函数](software-engineering/dispatch-table.md)
+
 ## Computer Use
 
 - [Awesome Computer Use](https://github.com/ranpox/awesome-computer-use)
