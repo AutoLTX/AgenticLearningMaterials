@@ -8,6 +8,7 @@
 ## LLM API
 
 - [OpenAI Chat Completions API 的请求与响应结构](llm-api/openai/chat-completions.md)
+- [OpenAI Function Calling：当用户要求超出 enum 限制时](llm-api/openai/function-calling.md)
 
 ## Software Engineering
 
