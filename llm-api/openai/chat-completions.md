@@ -133,6 +133,14 @@ ChatCompletion
 
 ## 4. 核心概念（Core Concepts）
 
+### 工具调用的消息顺序
+
+中间响应来自一次真实的 Chat Completions 调用，保留了模型版本和 token 用量，替换了响应 ID 和工具调用 ID，并清除了后端指纹。两次请求均为教学示例，提示词和文件列表仅用于说明消息顺序。
+
+1. [第一次请求](samples/tool-call-request.json) 在 `tools` 中声明可调用的函数和参数。
+2. [中间响应](samples/tool-call-response.json) 的 `finish_reason` 为 `tool_calls`。此时模型已请求执行 `ls`，还没有拿到目录内容。
+3. [第二次请求](samples/tool-call-follow-up.json) 依次包含用户消息、完整的助手工具调用消息和本地执行结果。对照 `tool_calls[0].id` 和 `tool_call_id`，可以看出结果对应哪次调用。
+
 ### 多个候选回答与多个工具调用
 
 假设选中的回答要求读取两个文件。即使只选择了一个 `choice`，它的 `message.tool_calls` 里仍可能有两个调用。按各自的调用 ID 返回结果，模型才能把每份内容对应到正确的文件。
