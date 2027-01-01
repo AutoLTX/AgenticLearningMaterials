@@ -135,11 +135,14 @@ ChatCompletion
 
 ### 工具调用的消息顺序
 
-中间响应来自一次真实的 Chat Completions 调用，保留了模型版本和 token 用量，替换了响应 ID 和工具调用 ID，并清除了后端指纹。两次请求均为教学示例，提示词和文件列表仅用于说明消息顺序。
+一次用户提问触发了两次模型调用。四份 JSON 来自同一次实际运行。为保护隐私，样例改写了用户提问、文件列表和最终回答，替换了响应与调用 ID，并清除了后端指纹。模型版本和 token 用量保留原值，因此用量对应原始文本。
 
-1. [第一次请求](samples/tool-call-request.json) 在 `tools` 中声明可调用的函数和参数。
-2. [中间响应](samples/tool-call-response.json) 的 `finish_reason` 为 `tool_calls`。此时模型已请求执行 `ls`，还没有拿到目录内容。
-3. [第二次请求](samples/tool-call-follow-up.json) 依次包含用户消息、完整的助手工具调用消息和本地执行结果。对照 `tool_calls[0].id` 和 `tool_call_id`，可以看出结果对应哪次调用。
+| 模型调用 | 请求 | 响应 |
+| --- | --- | --- |
+| 第一次 | [请求体](samples/tool-call-request.json) 包含 `system` 和 `user` 两条消息，`tools` 声明可用的函数 | [工具调用](samples/tool-call-response.json) 中，助手请求执行 `ls`，结束原因为 `tool_calls` |
+| 第二次 | [回传工具结果](samples/tool-call-follow-up.json) 时，程序在原有消息后追加 `assistant` 和 `tool` 两条消息 | [最终回答](samples/tool-call-final-response.json) 中，助手根据目录内容回答，结束原因为 `stop` |
+
+对照第一次响应中的 `choices[0].message.tool_calls[0].id` 和第二次请求中的 `messages[3].tool_call_id`。两处的 `call_example` 把工具请求与执行结果关联起来。
 
 ### 多个候选回答与多个工具调用
 
