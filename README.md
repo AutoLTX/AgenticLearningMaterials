@@ -1,5 +1,7 @@
 # [Agentic Learning Materials](https://github.com/AutoLTX/AgenticLearningMaterials.git)
 
+[阅读清单](reading-list.md)
+
 ## Coding Agents
 
 - [学习资源](coding-agents/resource.md)
