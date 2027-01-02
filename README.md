@@ -3,6 +3,7 @@
 ## Coding Agents
 
 - [学习资源](coding-agents/resource.md)
+- [设计调研](coding-agents/design-investigations.md)
 - [Codex 待研究问题](coding-agents/codex/pending-questions.md)
 
 ## LLM API
